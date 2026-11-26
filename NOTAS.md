@@ -300,3 +300,29 @@ Son scripts de navegador sin tipar (`Element` en vez de `HTMLElement`,
 posibles `null`). El build no los mira y compila bien, pero `npm run check`
 saldrá en rojo hasta que alguien los arregle. En los archivos del blog no hay
 ninguno.
+
+## Notas de prensa (26/11/2026)
+
+Un artículo con `tipo: nota-prensa` comenta una noticia de un periódico:
+lleva «Nota de prensa» en el antetítulo y en la lista, la `fuente`
+enlazada al final (obligatoria) y el schema `NewsArticle` con `isBasedOn`.
+La noticia no se copia: se resume con palabras propias, con como mucho una
+cita corta entrecomillada y con su autor. Las fotos de los periódicos no se
+usan (son de agencia: EFE, Europa Press…); va una de Unsplash, con licencia
+libre y no de Unsplash+, y su `credito` (autor y enlace a la foto).
+
+Primera: `/blog/ventas-caen-precios-suben-notarios-octubre/`, sobre la
+noticia de elEconomista.es del 26/11/2026 (notarios, octubre). Foto de Inga
+Gaile en Unsplash, recortada a 4:5 para quitar unos rótulos con texto.
+
+Mismo día, a petición de Yerai: se borraron los dos artículos de septiembre
+(`depender-de-los-portales` y `coste-por-lead-y-coste-por-cliente`, en git
+si vuelven; sus URL redirigen con 308 a `/blog/` en `vercel.json`). La
+sección pasó a llamarse «Notas de prensa» en el menú, el pie y la miga
+(`BLOG.nombre`), con la foto de tejados de Madrid de Alex Moliski (Unsplash)
+de fondo en la cabecera, a opacidad .2. Las notas van sin firma: arriba,
+«Fuente: <medio>» enlazado, y de título el titular del periódico.
+
+Tampoco se enseña el crédito de las fotos de Unsplash (Yerai, 26/11/2026):
+la licencia no lo pide. Autor y enlace quedan apuntados en `credito` y en
+`BLOG.portadaFoto`.

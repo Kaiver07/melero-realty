@@ -40,8 +40,34 @@ const blog = defineCollection({
         height: z.number().int().positive(),
       }),
       servicios: z.array(z.enum(SERVICIOS)).default([]),
-      // Obligatorio: los artículos los firman personas, no la marca.
-      autores: z.array(z.enum(AUTORES)).min(1),
+      // Los artículos los firman personas, no la marca. Las notas de prensa
+      // no llevan firma: arriba sale el medio de donde viene la noticia.
+      autores: z.array(z.enum(AUTORES)).default([]),
+      // «nota-prensa»: comenta una noticia de un periódico. Lleva la
+      // etiqueta «Nota de prensa» y su fuente enlazada. La noticia no se
+      // copia: se resume con palabras propias y se enlaza.
+      tipo: z.enum(['articulo', 'nota-prensa']).default('articulo'),
+      fuente: z
+        .object({
+          medio: z.string(),
+          titulo: z.string(),
+          url: z.string().url(),
+          firma: z.string().optional(),
+          fecha: z.coerce.date(),
+        })
+        .optional(),
+      // Para fotos de terceros (Unsplash): quién la hizo y dónde está. No se
+      // enseña en la web (26/11/2026): sólo queda apuntado.
+      // Las fotos de los periódicos no se usan: tienen derechos de agencia.
+      credito: z.object({ autor: z.string(), url: z.string().url() }).optional(),
+    })
+    .refine((d) => d.tipo === 'nota-prensa' || d.autores.length > 0, {
+      message: 'Un artículo necesita al menos un autor de TEAM',
+      path: ['autores'],
+    })
+    .refine((d) => d.tipo !== 'nota-prensa' || d.fuente !== undefined, {
+      message: 'Una nota de prensa necesita su fuente (medio, título, url y fecha)',
+      path: ['fuente'],
     })
     .refine((d) => (d.seoTitle ?? d.title).length <= MAX_TITULO_SEO, {
       message: `El título pasa de ${MAX_TITULO_SEO} caracteres y se cortará en Google: añade un seoTitle más corto`,

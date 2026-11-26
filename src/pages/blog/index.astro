@@ -11,17 +11,28 @@ import '../../styles/blog.css';
 const lista = await articulos();
 ---
 
-<Layout title={BLOG.titulo} description={BLOG.descripcion} miga="Blog">
+<Layout title={BLOG.titulo} description={BLOG.descripcion} miga={BLOG.nombre}>
   <Header />
 
   <main class="flex-1">
 
-    <section class="bl-hero" aria-labelledby="bl-h1">
+    <section class="bl-hero bl-hero--foto" aria-labelledby="bl-h1">
+      {/* Decorativa: alt vacío. Sin crédito visible (la Licencia Unsplash
+          no lo pide); autor y enlace, en BLOG.portadaFoto. */}
+      <img
+        class="bl-hero-foto"
+        src={BLOG.portadaFoto.src}
+        srcset={`${BLOG.portadaFoto.src.replace('.webp', '-960.webp')} 960w, ${BLOG.portadaFoto.src} 1920w`}
+        sizes="100vw"
+        alt=""
+        width="1920"
+        height="1080"
+        decoding="async"
+      />
       <div class="wrap">
-        <p class="bl-eyebrow bl-eyebrow--dark">{BLOG.antetitulo}</p>
+        <p class="bl-eyebrow bl-eyebrow--dark">{BLOG.antetituloPortada}</p>
         <div class="bl-hero-grid">
           <h1 id="bl-h1" class="bl-h1">{BLOG.h1}</h1>
-          <p class="bl-lead">{BLOG.intro}</p>
         </div>
       </div>
     </section>

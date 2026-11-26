@@ -16,6 +16,16 @@
       "permanent": true
     },
     {
+      "source": "/blog/depender-de-los-portales/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/coste-por-lead-y-coste-por-cliente/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
       "source": "/",
       "has": [
         {

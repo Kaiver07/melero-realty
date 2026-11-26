@@ -1,5 +1,5 @@
 ---
-import { SITE } from '../config/site';
+import { SITE, BLOG } from '../config/site';
 
 /* Pie compartido por todas las páginas. La home lo usa igual que las
    interiores: si cambia aquí, cambia en todo el sitio.
@@ -39,13 +39,14 @@ const nav = [
             <li><a href={n.href}>{n.label}</a></li>
           ))}
           <li><a href="/sobre-nosotros/">Sobre nosotros</a></li>
-          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/blog/">{BLOG.nombre}</a></li>
         </ul>
       </div>
       <div>
         <h3>Contacto</h3>
         <ul>
           <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          <li><a href={`mailto:${SITE.emailComercial}`}>Comercial: {SITE.emailComercial}</a></li>
           <li><a href={SITE.url}>{SITE.domain}</a></li>
           {/* El mismo número, dos caminos: llamar o escribir. Antes sólo
               salía como WhatsApp. El horario va bajo el teléfono, que es

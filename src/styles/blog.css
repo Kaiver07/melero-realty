@@ -259,6 +259,55 @@
 }
 .bl-prose hr + p { margin-top: 1.6rem; }
 
+/* ---------- cabecera de /blog/ con foto de fondo ----------
+   La foto va a opacidad .2 sobre --ink: el texto sigue sobre un fondo casi
+   igual de oscuro y mantiene el contraste. clip, nunca hidden (CLAUDE.md). */
+.bl-hero--foto {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.bl-hero-foto {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .2;
+  filter: saturate(.6);
+}
+
+/* ---------- notas de prensa: la fuente ----------
+   Fuera de .bl-prose, con su propia clase (trampa de especificidad).
+   --muted sobre blanco da más de 4.5:1; el enlace, teal (6.49:1). */
+.bl-fuente {
+  margin: clamp(2.6rem, 4.5vw, 3.6rem) 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  max-width: 68ch;
+  font-size: .9375rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.bl-fuente-label {
+  display: block;
+  margin-bottom: .4rem;
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.bl-fuente a {
+  color: var(--teal);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+.bl-fuente a:hover { color: var(--ink); }
+
 /* ---------- servicios relacionados, sobre --paper ----------
    Aquí el teal cae a 4.51:1: los enlaces van en --text subrayado. */
 .bl-h2 {

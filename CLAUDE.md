@@ -21,8 +21,9 @@ Tailwind v4, desplegado en Vercel desde `main`.
   Email Routing y salen bloqueados en DNS. Los MX y el SPF de Hostinger se
   borraron ese día: allí no había buzones y el correo se perdía. El
   catch-all está desactivado a propósito: `contacto@` u otra dirección
-  rebota. Desde el 15/11/2026 es la dirección que enseña la web
-  (`SITE.email`); antes enseñaba el Gmail.
+  rebota. Del 15/11/2026 al 26/11/2026 fue la dirección que enseñaba la
+  web (`SITE.email`); desde el 26/11/2026 la web enseña
+  `melero@melerorealty.com`, de otro dominio que no se gestiona aquí.
 
 La verdad de negocio —a quién se vende, qué se promete, qué está verificado
 y qué no— vive en `PRODUCT.md`. Este archivo es sólo cómo se trabaja el
@@ -118,8 +119,10 @@ google-apps-script/    El script que recibía el formulario de /contacto.
                        Fuera de uso desde el 24/10/2026 (se quitó la página).
 ```
 
-Lo pendiente del blog está en `NOTAS.md`. Cada artículo lleva firma
-obligatoria (`autores`, sólo nombres de `TEAM`). `npm run check` (astro check) da 28 errores de tipos anteriores
+Lo pendiente del blog está en `NOTAS.md`. Desde el 26/11/2026 la sección se
+llama «Notas de prensa» (sigue en `/blog/`) y sólo publica notas
+(`tipo: nota-prensa`): sin firma, con «Fuente: <medio>» arriba y el titular
+del periódico. Un artículo normal llevaría firma (`autores`, de `TEAM`). `npm run check` (astro check) da 28 errores de tipos anteriores
 al blog, en los scripts de `CookieNotice`, `Layout` e `index`.
 
 **El copy no se escribe en las plantillas.** Si un texto se repite o puede

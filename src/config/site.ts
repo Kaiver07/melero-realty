@@ -11,10 +11,13 @@ export const SITE = {
   domain: 'valeriamelero.com',
   description:
     'Generamos leads cualificados para agencias y asesores inmobiliarios en España y EEUU. Sin portales. Sin referidos. Sin curiosos.',
-  // info@ (15/11/2026, lo pidió Yerai). Sólo recibe: Email Routing de
-  // Cloudflare lo reenvía a melero.realty@gmail.com, y las respuestas
-  // salen desde ese Gmail. No hay otras direcciones: contacto@ rebota.
-  email: 'info@valeriamelero.com',
+  // Desde el 26/11/2026 (lo pidió Yerai), en el dominio melerorealty.com.
+  // Antes, info@valeriamelero.com (15/11/2026), que sigue reenviándose a
+  // melero.realty@gmail.com con Email Routing de Cloudflare.
+  email: 'melero@melerorealty.com',
+  // El del área comercial (26/11/2026, lo pidió Yerai). Sale en el pie,
+  // debajo del general.
+  emailComercial: 'comercial@melerorealty.com',
   // El Diagnóstico es de pago desde el 19/10/2026 (197 € + IVA). Todos los
   // CTA de reserva van a este enlace de pago de Stripe, y Stripe, al cobrar,
   // redirige a Calendly: la agenda sólo se abre después de pagar. La
@@ -292,6 +295,9 @@ export const PLANES_VOZ = {
     nosotros: 'Melero Realty',
   },
   verIncluye: 'Ver qué incluye',
+  // PlanesResumen.astro: el desplegable de cada tarjeta, con `explica`
+  // (26/11/2026, lo pidió Yerai): qué es el plan, sin palabras técnicas.
+  mas: 'Más',
   // PlanesResumen.astro: la línea del Diagnóstico al pie del resumen.
   noSabes: '¿No sabes cuál te encaja?',
   verTodos: 'Ver los planes completos y lo que incluye cada uno',
@@ -302,10 +308,10 @@ export const PLANES_VOZ = {
     alt: 'Portátil con la edición de un vídeo inmobiliario sobre una mesa de trabajo',
   },
   planes: {
-    contenido: { voz: 'Que me conozcan en mi zona', excluye: '+ IVA', foto: '/images/real-rodaje.webp', alt: 'Rodaje de un Reel en una vivienda, con la cámara en trípode' },
-    captacion: { voz: 'Que me lleguen propietarios', excluye: '+ IVA · anuncios aparte, si los quieres', foto: '/images/band-campanas.webp', alt: 'Portátil con un panel de campañas y un cuaderno con el plan de la semana' },
-    completo: { voz: 'Marca y propietarios a la vez', excluye: '+ IVA · anuncios aparte, si los quieres', foto: '/images/real-set.webp', alt: 'Salón preparado para grabar, con la cámara en trípode' },
-    seo: { voz: 'Que me encuentren en Google y en la IA', excluye: '+ IVA · auditoría inicial de 290 € + IVA', foto: '/images/svc-marca.webp', alt: 'Fotos impresas de viviendas y un móvil con la galería de una inmobiliaria' },
+    contenido: { voz: 'Que me conozcan en mi zona', excluye: '+ IVA', explica: 'Grabamos contigo vídeos cortos para tus redes y preparamos los textos y las publicaciones de cada mes. Tú sales en cámara y del resto nos encargamos nosotros. Cada quince días te contamos cómo va.', foto: '/images/real-rodaje.webp', alt: 'Rodaje de un Reel en una vivienda, con la cámara en trípode' },
+    captacion: { voz: 'Que me lleguen propietarios', excluye: '+ IVA · anuncios aparte, si los quieres', explica: 'Creamos una página donde los propietarios piden que les valores la casa y la damos a conocer en Facebook e Instagram. Cuando alguien deja sus datos, le escribimos por WhatsApp o email para que no se enfríe. Trabajamos con una sola agencia por zona.', foto: '/images/band-campanas.webp', alt: 'Portátil con un panel de campañas y un cuaderno con el plan de la semana' },
+    completo: { voz: 'Marca y propietarios a la vez', excluye: '+ IVA · anuncios aparte, si los quieres', explica: 'Los dos planes juntos: los vídeos para que te conozcan y la página para que te lleguen propietarios. Además, dos horas al mes te formamos para atender mejor a esos propietarios y cerrar más.', foto: '/images/real-set.webp', alt: 'Salón preparado para grabar, con la cámara en trípode' },
+    seo: { voz: 'Que me encuentren en Google y en la IA', excluye: '+ IVA · auditoría inicial de 290 € + IVA', explica: 'Primero miramos cómo apareces hoy en Google y en asistentes como ChatGPT. Con eso te decimos qué hay que hacer y cuánto cuesta, para que te encuentre quien busca inmobiliaria en tu zona.', foto: '/images/svc-marca.webp', alt: 'Fotos impresas de viviendas y un móvil con la galería de una inmobiliaria' },
   },
 } as const;
 
@@ -610,26 +616,41 @@ export const FAQ = [
    src/content/blog/, uno por archivo Markdown.
    El cierre repite a propósito el de sobre-nosotros, que ya estaba aprobado. */
 export const BLOG = {
-  titulo: 'Blog de captación inmobiliaria',
+  // Desde el 26/11/2026 la sección se llama «Notas de prensa» (antes,
+  // «Blog»); la dirección sigue siendo /blog/. Este nombre sale en el menú,
+  // el pie, la miga y la 404.
+  nombre: 'Notas de prensa',
+  titulo: 'Notas de prensa del sector inmobiliario',
   descripcion:
-    'Artículos para agencias y asesores inmobiliarios en activo: de dónde vienen tus contactos, en qué punto se pierden y qué números merece la pena mirar.',
-  antetitulo: 'Blog',
-  h1: 'Notas de captación para inmobiliarias en activo',
-  intro:
-    'De dónde vienen tus contactos, en qué punto se pierden y qué números merece la pena mirar. Sin cifras que no se puedan comprobar.',
-  vacio: 'Todavía no hay artículos publicados.',
-  leer: 'Leer artículo',
+    'Noticias del mercado inmobiliario comentadas para agencias y asesores en activo: qué dicen los datos y qué cambia para tu captación.',
+  antetitulo: 'Notas de prensa',
+  // En la portada de /blog/ el h1 ya dice «Notas de prensa».
+  antetituloPortada: 'Actualidad del sector',
+  h1: 'Notas de prensa',
+  // Foto de fondo de la cabecera de /blog/, con opacidad baja sobre --ink.
+  // Licencia Unsplash: libre y sin atribución obligatoria. No se enseña el
+  // crédito (Yerai, 26/11/2026); queda aquí apuntado.
+  portadaFoto: {
+    src: '/images/blog/portada-tejados.webp',
+    autor: 'Alex Moliski',
+    url: 'https://unsplash.com/es/fotos/una-vista-de-los-tejados-y-los-edificios-de-una-ciudad-5fu3uC6xYqU',
+  },
+  vacio: 'Todavía no hay notas de prensa publicadas.',
+  leer: 'Leer la nota',
   relacionadosAntetitulo: 'Relacionado',
   relacionados: 'Servicios relacionados',
   // La home ya no tiene sección Servicios: el enlace lleva a los planes.
   verServicios: 'Ver los planes y precios',
-  otros: 'Más artículos',
+  otros: 'Más notas de prensa',
   // Delante de los nombres de quien firma el artículo.
   por: 'Por',
   // Delante de la fecha visible: Google pide que la fecha diga qué es.
   publicado: 'Publicado el',
   // Sólo en los artículos con `updatedDate` en el frontmatter.
   actualizado: 'Actualizado el',
+  // Notas de prensa: comentan una noticia de un periódico, enlazada.
+  notaPrensa: 'Nota de prensa',
+  fuente: 'Fuente',
   cta: {
     antetitulo: 'Diagnóstico',
     titulo: '¿Quieres que hablemos de tu caso?',
@@ -652,6 +673,6 @@ export const NO_ENCONTRADA = {
   enlaces: [
     { href: '/', texto: 'Ir al inicio' },
     { href: '/planes/', texto: 'Ver los planes' },
-    { href: '/blog/', texto: 'Leer el blog' },
+    { href: '/blog/', texto: 'Leer las notas de prensa' },
   ],
 } as const;

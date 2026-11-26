@@ -1,5 +1,5 @@
 ---
-import { SITE } from '../config/site';
+import { SITE, BLOG } from '../config/site';
 
 /* La cabecera de todas las páginas (desde el 14/11/2026; antes, la home
    llevaba su propio menú dentro de la portada y las interiores una banda
@@ -23,7 +23,7 @@ const enlaces = [
   { href: '/proceso/', label: 'Proceso' },
   { href: '/sobre-nosotros/#equipo', label: 'Equipo' },
   { href: '/preguntas/', label: 'FAQ' },
-  { href: '/blog/', label: 'Blog' },
+  { href: '/blog/', label: BLOG.nombre },
 ];
 const tel = SITE.telefono.replace(/\s/g, '');
 // En la cabecera, sin el prefijo: el número cabe y se lee de un vistazo.

@@ -1,6 +1,6 @@
 ---
 import { BLOG } from '../config/site';
-import { fecha, isoDia, minutos, type Articulo } from '../lib/blog';
+import { fecha, isoDia, type Articulo } from '../lib/blog';
 import { srcsetDe } from '../lib/imagenes';
 
 /* Lista de artículos, en la portada del blog y al pie de cada artículo.
@@ -25,7 +25,7 @@ const Titulo = nivel;
           <a href={`/blog/${a.id}/`}>{a.data.title}</a>
         </Titulo>
         <p class="bl-item-desc">{a.data.description}</p>
-        <p class="bl-item-more">{BLOG.leer} · {minutos(a.body)} min</p>
+        <p class="bl-item-more">{BLOG.leer}</p>
       </div>
       {/* Decorativa: el título ya dice adónde lleva la fila. */}
       <div class="bl-item-thumb">

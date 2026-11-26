@@ -52,6 +52,11 @@ const dv = PLANES_VOZ.destacado;
               <strong>{p.precio}</strong>
             </p>
             <p class="pr-excluye">{v.excluye}</p>
+            {/* <details>: se abre sin JS y lo lee bien un lector de pantalla. */}
+            <details class="pr-mas">
+              <summary>{PLANES_VOZ.mas}</summary>
+              <p class="pr-mas-txt">{v.explica}</p>
+            </details>
             <a class="pl-btn pr-btn" data-cta={`plan-${p.id}-home`} href={p.pago} target="_blank" rel="noopener">{'boton' in p ? p.boton : PLANES.boton} <span aria-hidden="true">&#8594;</span></a>
           </article>
         );

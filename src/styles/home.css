@@ -1363,6 +1363,37 @@ details p{padding:0 3rem 1.5rem 0;font-size:.95rem;line-height:1.7;font-weight:3
 .pr-card .pr-precio { margin-top: 1.1rem; }
 .pr-btn { margin-top: auto; padding-top: 1.1rem; align-self: flex-start; }
 
+/* «Más» de cada tarjeta: qué es el plan, en palabras de cliente. */
+.pr-mas { margin-top: .9rem; }
+.pr-mas summary {
+  display: inline-flex; align-items: center; gap: .45rem;
+  cursor: pointer; list-style: none;
+  font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--arena);
+}
+.pr-mas summary::-webkit-details-marker { display: none; }
+.pr-mas summary::after {
+  content: "+"; font-size: 1rem; line-height: 1; letter-spacing: 0;
+  transition: transform .2s var(--ease);
+}
+.pr-mas[open] summary::after { transform: rotate(45deg); }
+/* Al abrir, el texto entra con un fundido corto. Sólo CSS: ni JS ni
+   recálculo de alturas, así que no pesa en la carga ni en el scroll. */
+.pr-mas[open] .pr-mas-txt { animation: pr-mas-in .28s var(--ease) both; }
+@keyframes pr-mas-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pr-mas[open] .pr-mas-txt { animation: none; }
+  .pr-mas summary::after { transition: none; }
+}
+.pr-mas summary:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+.pr-card .pr-mas-txt {
+  margin-top: .6rem; font-size: .9rem; font-weight: 300; line-height: 1.55;
+  color: var(--muted-dark);
+}
+
 .pr-pie {
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
   gap: 1rem 2rem; margin-top: clamp(1.8rem, 3vw, 2.4rem);
