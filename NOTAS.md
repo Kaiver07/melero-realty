@@ -326,3 +326,10 @@ de fondo en la cabecera, a opacidad .2. Las notas van sin firma: arriba,
 Tampoco se enseña el crédito de las fotos de Unsplash (Yerai, 26/11/2026):
 la licencia no lo pide. Autor y enlace quedan apuntados en `credito` y en
 `BLOG.portadaFoto`.
+
+Segunda: `/blog/fomo-foop-negociar-vivienda/` (30/11/2026), sobre la
+entrevista de Expansión del 29/11/2026 a Montse Cespedosa (del FOMO al
+FOOP: el comprador de 2027 negociará). Expansión no deja leer la página a
+WebFetch; se leyó con Chrome. El titular va con «» en `title` y literal en
+`fuente.titulo`. Foto de Jakub Zerdzicki en Unsplash (llaves y monedas),
+recortada a 4:5 por el centro de las llaves.
