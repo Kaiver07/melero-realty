@@ -1,6 +1,6 @@
 ---
 title: 'Montse Cespedosa, experta en hipotecas, sobre la compra de vivienda: «Con FOMO compras cuando peor puedes negociar; con FOOP te paralizas justo cuando más podrías negociar»'
-seoTitle: 'Del FOMO al FOOP: el momento de negociar'
+seoTitle: 'Montse Cespedosa: del FOMO al FOOP'
 description: 'Del miedo a quedarse fuera al miedo a pagar de más: el comprador de 2027 dudará y negociará. Qué datos lo respaldan y qué cambia para una agencia.'
 publishDate: 2026-11-30
 tipo: nota-prensa
